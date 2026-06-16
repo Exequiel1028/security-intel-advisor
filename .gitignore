@@ -1,0 +1,15 @@
+# Source books are the user's own copies — NEVER commit/publish them (copyright).
+resources/sources/
+
+# Belt-and-suspenders: no book files anywhere in the repo, ever.
+*.pdf
+*.epub
+*.mobi
+*.azw3
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
