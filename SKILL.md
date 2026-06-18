@@ -131,7 +131,7 @@ named works into operating doctrine, not summaries to recite.
 | `references/03-surveillance-detection.md` | Recognizing & documenting physical/mobile surveillance | Surveillance Countermeasures (Magee, consolidating both ACM IV classics); Left of Bang |
 | `references/04-digital-security.md` | Footprint removal, compartmentalization, secure comms, household baseline | Extreme Privacy; The Art of Invisibility; Permanent Record |
 | `references/05-strategy-reasoning.md` | Reasoning from the weaker position; tempo; legitimacy; the indirect approach | Art of War; On War; Strategy (Liddell Hart); Boyd/OODA; 33 Strategies of War; On Guerrilla Warfare; Modern Warfare; Eat Soup with a Knife |
-| `references/06-osint.md` | Defensive self-OSINT (see & remove your own footprint); lawful documentation for counsel | Extreme Privacy / IntelTechniques (Bazzell) |
+| `references/06-osint.md` | Self-OSINT (see & remove your own footprint) + lawful, public, counsel-directed adversary/counterparty OSINT; free/OSS tools | Extreme Privacy / IntelTechniques (Bazzell) |
 
 ## Templates (working artifacts)
 

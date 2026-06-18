@@ -7,14 +7,18 @@ find (feeds the data-broker removal in file 04). A distant second is **lawfully
 documenting** public information tied to surveillance/cut-outs for your counsel.
 
 > **Boundary (same as the rest of the skill).** Public sources only. No
-> pretexting, no logging into anything you're not authorized for, no buying
-> another party's private data, no scraping that breaks a site's terms or local
-> law. **Self-focused by default.** OSINT *against the adversary or third parties*
-> is not a DIY operation — in a dispute it reads as stalking/harassment, can
-> violate privacy law, and becomes impeachment material against you. If
-> investigating someone else is warranted, it's your **counsel's call**, ideally
-> run by a **licensed investigator they retain** (lawful, and shielded by
-> privilege). You collect on *yourself*; you hand everything else to counsel.
+> pretexting/social engineering, no logging into or guessing into anything you're
+> not authorized for, no accessing non-public areas, no buying another party's
+> private data, no scraping that breaks a site's terms or local law. Within those
+> lines, **OSINT on the adversary/counterparty is legitimate** — passive
+> collection of public information is *not* stalking; stalking is a *course of
+> conduct* that surveils, follows, contacts, or instills fear. Keep adversary
+> OSINT (a) **public + passive**, (b) **purpose-bound** to the dispute, (c)
+> **episodic, not a monitoring campaign** (repeated targeted monitoring — even of
+> public posts — can cross into harassment or breach a protective/no-contact
+> order), (d) **collect → document → hand to counsel**, never confront, contact,
+> publish, or act. Best practice: run it **at counsel's direction** so it's
+> privileged work product rather than freelance, discoverable activity.
 
 ## Use 1 — Self-OSINT: find your footprint, then remove it (do this)
 
@@ -52,6 +56,36 @@ his **IntelTechniques.com** search tools and workbook are built for exactly this
 - Do **not** turn these into a profiling operation against the adversary — see
   the boundary box. Document, hand off, stop.
 
+## Use 3 — Adversary / counterparty OSINT (lawful, public, counsel-directed)
+
+Legitimate for the dispute: surfacing **publicly** available facts about the
+other party — assets, business interests, corporate links, prior litigation,
+public statements, and the PIs/cut-outs they use. All tools below are **free /
+open-source** (no paid services). Group by what you're after:
+
+- **Entities, courts, assets, records (start here):** OpenCorporates, SEC EDGAR,
+  state secretary-of-state business registries, county assessor/property sites,
+  **CourtListener / RECAP** (court dockets), OFAC/sanctions lists. All free,
+  authoritative, and exactly what counsel can act on.
+- **People & accounts:** `Sherlock`, `Maigret`, **WhatsMyName** (username →
+  public accounts), `holehe` (email → accounts), **HaveIBeenPwned**.
+- **Domains / web / infra** (if they run companies or sites): `whois`, **crt.sh**
+  (certificate transparency), DNSDumpster, `theHarvester`, `Recon-ng`.
+- **Images & media:** reverse image on **Yandex / Google Lens / Bing** (free);
+  `exiftool` for EXIF metadata on photos *they* have published. (PimEyes is
+  freemium — skip; the free engines cover it.)
+- **Aggregation & link-mapping:** **Maltego CE** (free community edition),
+  **SpiderFoot** (OSS) — to connect entities/accounts/domains into a picture.
+- **Preservation:** **Wayback Machine / archive.today** — timestamp public pages
+  before they change.
+- **The long tail, lazily:** **OSINT Framework** (osintframework.com) and
+  **Bellingcat's Online Investigation Toolkit** are free directories that index
+  the rest — one bookmark each instead of memorizing fifty tools.
+
+Do: public + passive, purpose-bound, timestamp everything, log it like
+`templates/incident-log.md`, hand to counsel. Don't: pretext, log in, monitor
+on a schedule, or act on findings (see boundary box).
+
 ## Household / network angle
 
 Your exposure includes family and associates (Trinquier's "population", file 05).
@@ -59,7 +93,10 @@ Run the Tier 1 self-search for close household members too (with their consent),
 since a relative's open profile leaks *your* address, schedule, and relationships.
 
 ## What this is NOT
-Not adversary surveillance, not profiling third parties, not pretext/social
-engineering, not paid background-check services run on other people. Those cross
-the line from defense into the very conduct that loses a legitimacy-based case.
-If you think you need them, that sentence is your cue to call counsel, not a tool.
+Profiling the adversary from *public* sources is fine (Use 3). The line that
+loses a legitimacy-based case is **method, not target**: no pretext/social
+engineering, no unauthorized or guessed account access, no trackers or comms
+interception (that's physical surveillance — file 03), no scheduled monitoring of
+a person that becomes a course of conduct or breaches a protective order, and no
+confronting/contacting/publishing based on what you find. Stay public, passive,
+and counsel-directed — collect and hand off, never act.
