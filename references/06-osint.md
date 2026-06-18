@@ -86,6 +86,27 @@ Do: public + passive, purpose-bound, timestamp everything, log it like
 `templates/incident-log.md`, hand to counsel. Don't: pretext, log in, monitor
 on a schedule, or act on findings (see boundary box).
 
+### Philippines note (records + legal)
+
+The global/technical tools above work anywhere. Swap the **US record sources**
+for PH equivalents (all free/public):
+- **Companies / business names:** **SEC Philippines** company search + **DTI**
+  business-name search (sole proprietors).
+- **Listed-company disclosures:** **PSE EDGE**.
+- **Professional licenses:** **PRC** online verification.
+- **Case law / jurisprudence:** **Supreme Court E-Library** (published decisions —
+  note: *decisions*, not live trial-court dockets).
+
+Caveat that changes the playbook here: unlike the US, PH **trial-court dockets,
+land titles (LRA / Registry of Deeds), vehicle (LTO), and voter records are NOT
+openly searchable online** — they're request-based or restricted. Pulling those
+is a **counsel/PI route**, not a DIY web search. Also, the **Data Privacy Act of
+2012 (RA 10173)** governs processing other people's personal data (with
+carve-outs, e.g. for establishing/defending legal claims), and the **Safe Spaces
+Act (RA 11313)** + cyber-libel (RA 10175) bound what becomes harassment or
+defamation. Net effect: in PH, adversary OSINT leans even harder on being
+**counsel-directed**. Confirm specifics with your PH counsel.
+
 ## Household / network angle
 
 Your exposure includes family and associates (Trinquier's "population", file 05).
