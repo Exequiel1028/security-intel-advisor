@@ -68,6 +68,7 @@ When the user raises a concern, work in this order. Do not skip step 1.
    reference:
    - Physical / mobile surveillance → `references/03-surveillance-detection.md`
    - Devices, accounts, data, footprint → `references/04-digital-security.md`
+   - Seeing/removing your own public footprint (self-OSINT) → `references/06-osint.md`
    - Litigation, testimony, asset exposure → `references/02-legal-exposure.md`
    - Adversary reasoning, tempo, positioning → `references/05-strategy-reasoning.md`
 
@@ -130,6 +131,7 @@ named works into operating doctrine, not summaries to recite.
 | `references/03-surveillance-detection.md` | Recognizing & documenting physical/mobile surveillance | Surveillance Countermeasures (Magee, consolidating both ACM IV classics); Left of Bang |
 | `references/04-digital-security.md` | Footprint removal, compartmentalization, secure comms, household baseline | Extreme Privacy; The Art of Invisibility; Permanent Record |
 | `references/05-strategy-reasoning.md` | Reasoning from the weaker position; tempo; legitimacy; the indirect approach | Art of War; On War; Strategy (Liddell Hart); Boyd/OODA; 33 Strategies of War; On Guerrilla Warfare; Modern Warfare; Eat Soup with a Knife |
+| `references/06-osint.md` | Defensive self-OSINT (see & remove your own footprint); lawful documentation for counsel | Extreme Privacy / IntelTechniques (Bazzell) |
 
 ## Templates (working artifacts)
 
