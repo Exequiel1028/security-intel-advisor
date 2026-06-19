@@ -68,6 +68,9 @@ When the user raises a concern, work in this order. Do not skip step 1.
    reference:
    - Physical / mobile surveillance → `references/03-surveillance-detection.md`
    - Devices, accounts, data, footprint → `references/04-digital-security.md`
+   - Cyber/signal surveillance (spyware, account/cloud, carrier/RF, trackers) —
+     detect, harden, preserve, build the case → `references/07-cyber-signal-surveillance.md`
+     (run `templates/surveillance-intake-interview.md` to elicit the facts)
    - Seeing/removing your own public footprint (self-OSINT) → `references/06-osint.md`
    - Litigation, testimony, asset exposure → `references/02-legal-exposure.md`
    - Adversary reasoning, tempo, positioning → `references/05-strategy-reasoning.md`
@@ -132,6 +135,7 @@ named works into operating doctrine, not summaries to recite.
 | `references/04-digital-security.md` | Footprint removal, compartmentalization, secure comms, household baseline | Extreme Privacy; The Art of Invisibility; Permanent Record |
 | `references/05-strategy-reasoning.md` | Reasoning from the weaker position; tempo; legitimacy; the indirect approach | Art of War; On War; Strategy (Liddell Hart); Boyd/OODA; 33 Strategies of War; On Guerrilla Warfare; Modern Warfare; Eat Soup with a Knife |
 | `references/06-osint.md` | Self-OSINT (see & remove your own footprint) + lawful, public, counsel-directed adversary/counterparty OSINT; free/OSS tools | Extreme Privacy / IntelTechniques (Bazzell) |
+| `references/07-cyber-signal-surveillance.md` | **Defensive protocol** for technical surveillance — device/account/network/carrier-RF/tracker vectors; detect → harden → preserve → document → escalate; what the user supplies vs. professionals/counsel | Extreme Privacy; Art of Invisibility; Surveillance Countermeasures; Left of Bang; Gift of Fear + Heuer (calibration) |
 
 ## Templates (working artifacts)
 
@@ -139,6 +143,7 @@ named works into operating doctrine, not summaries to recite.
 - `templates/incident-log.md` — date/time/location/observation/evidence record built for counsel, police, or HR.
 - `templates/ach-matrix.md` — hypotheses × evidence grid that scores for *disconfirmation*.
 - `templates/digital-hygiene-checklist.md` — personal + household/organization privacy/security baseline.
+- `templates/surveillance-intake-interview.md` — structured interview to elicit cyber/signal-surveillance facts; outputs a vector assessment, countermeasure checklist, evidence-preservation list, and a counsel package (pairs with file 07).
 
 ## Tone
 
