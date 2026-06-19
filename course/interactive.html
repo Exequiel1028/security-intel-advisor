@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security &amp; Intel Mastery Course</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8fafc;color:#0f172a;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+.top-bar{background:#1e293b;color:#e2e8f0;display:flex;align-items:center;gap:14px;padding:11px 20px;flex-shrink:0;position:sticky;top:0;z-index:10}
+.top-bar-title{font-size:12px;font-weight:700;color:#f1f5f9;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.unit-select{flex:1;max-width:480px;background:#2d3f55;padding:7px 12px;border:1.5px solid #475569;border-radius:7px;color:#f1f5f9;font-size:13px;cursor:pointer;min-width:0;-webkit-appearance:none;appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="%2394a3b8" d="M6 8L0 0h12z"/></svg>');background-repeat:no-repeat;background-position:right 10px center}
+.unit-select:focus{outline:none;border-color:#3b82f6}
+.unit-select option{background:#1e293b;color:#f1f5f9}
+.unit-select option:disabled{color:#64748b}
+.top-bar-progress{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.overall-bar{width:80px;height:5px;background:#334155;border-radius:3px;overflow:hidden}
+.overall-fill{height:100%;background:#22c55e;border-radius:3px;transition:width .3s}
+.overall-label{font-size:11px;color:#94a3b8;white-space:nowrap}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.unit-header{padding:24px 32px 0}
+.unit-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#3b82f6}
+.unit-header h2{font-size:21px;font-weight:700;color:#0f172a;margin-top:4px;line-height:1.3}
+.unit-sub{font-size:13px;color:#64748b;margin-top:4px}
+.tab-bar{display:flex;padding:16px 32px 0;border-bottom:1px solid #e2e8f0;margin-top:16px}
+.tab-btn{padding:8px 14px;border:none;background:none;font-size:13px;font-weight:500;color:#64748b;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .12s}
+.tab-btn:hover{color:#0f172a}
+.tab-btn.active{color:#2563eb;border-bottom-color:#2563eb}
+.badge{background:#f1f5f9;color:#64748b;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px}
+.tab-btn.active .badge{background:#dbeafe;color:#1d4ed8}
+.badge.pass{background:#dcfce7;color:#15803d}
+.tab-content{padding:24px 32px;flex:1}
+/* Learn */
+.key-rule{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:13px 17px;margin-bottom:18px;font-size:13.5px;color:#1e40af;font-style:italic;line-height:1.6}
+.learn-section{margin-bottom:24px}
+.learn-section h3{font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:9px;padding-bottom:6px;border-bottom:1px solid #f1f5f9;text-transform:uppercase;letter-spacing:.04em}
+.concept-list{list-style:none}
+.concept-list li{padding:5px 0 5px 13px;border-left:2px solid #e2e8f0;margin-bottom:5px;font-size:13.5px;color:#374151;line-height:1.6}
+.concept-list li strong{color:#0f172a}
+.concept-list li em{color:#6366f1}
+.table-wrap{overflow-x:auto;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#f8fafc;font-weight:600;color:#374151;text-align:left;padding:7px 10px;border-bottom:2px solid #e2e8f0}
+td{padding:7px 10px;border-bottom:1px solid #f1f5f9;color:#374151;vertical-align:top;line-height:1.5}
+tr:hover td{background:#fafafa}
+/* Practice */
+.practice-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.progress-bar{flex:1;height:5px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:#22c55e;border-radius:3px;transition:width .3s}
+.progress-label{font-size:12px;color:#64748b;white-space:nowrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.q-dot{width:8px;height:8px;border-radius:50%;background:#e2e8f0;cursor:pointer;transition:background .15s}
+.q-dot.current{background:#2563eb}
+.q-dot.got-it{background:#22c55e}
+.q-dot.review{background:#f59e0b}
+.flashcard{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:14px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.q-num{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#94a3b8}
+.q-status-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+.q-status-badge.got-it{background:#dcfce7;color:#15803d}
+.q-status-badge.review{background:#fef3c7;color:#92400e}
+.q-text{font-size:15px;color:#0f172a;line-height:1.6;font-weight:500}
+.answer-area{margin-top:16px;padding-top:16px;border-top:1px solid #f1f5f9}
+.answer-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#16a34a;margin-bottom:7px}
+.answer-text{font-size:13.5px;color:#374151;line-height:1.7}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:8px 16px;border-radius:7px;border:none;font-size:13px;font-weight:500;cursor:pointer;transition:all .12s}
+.btn-primary{background:#2563eb;color:#fff}
+.btn-primary:hover{background:#1d4ed8}
+.btn-success{background:#22c55e;color:#fff}
+.btn-success:hover{background:#16a34a}
+.btn-warning{background:#f59e0b;color:#fff}
+.btn-warning:hover{background:#d97706}
+.btn-outline{background:#fff;color:#374151;border:1px solid #d1d5db}
+.btn-outline:hover{background:#f9fafb}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-danger{background:#ef4444;color:#fff}
+.btn-danger:hover{background:#dc2626}
+/* Quiz */
+.quiz-start{text-align:center;padding:40px 20px}
+.quiz-start .qs-icon{font-size:44px;margin-bottom:14px}
+.quiz-start h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.quiz-start p{font-size:13.5px;color:#64748b;margin-bottom:6px;line-height:1.6}
+.quiz-start .pass-badge{display:inline-block;background:#dcfce7;color:#15803d;font-size:13px;font-weight:600;padding:4px 14px;border-radius:20px;margin:10px 0 18px}
+.quiz-locked{text-align:center;padding:48px 24px}
+.quiz-locked .lock-icon{font-size:44px;margin-bottom:14px}
+.quiz-locked h3{font-size:17px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.quiz-locked p{font-size:13.5px;color:#64748b}
+.qz-progress{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.qz-question{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:14px}
+.qz-qnum{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#94a3b8;margin-bottom:10px}
+.qz-qtext{font-size:15px;font-weight:500;color:#0f172a;line-height:1.6;margin-bottom:18px}
+.qz-options{display:flex;flex-direction:column;gap:8px}
+.qz-option{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:13.5px;color:#374151;line-height:1.5}
+.qz-option:hover:not(.disabled){border-color:#93c5fd;background:#f0f9ff}
+.qz-option.selected{border-color:#2563eb;background:#eff6ff;color:#1e40af}
+.qz-option.correct{border-color:#22c55e;background:#f0fdf4;color:#15803d}
+.qz-option.wrong{border-color:#ef4444;background:#fef2f2;color:#dc2626}
+.qz-option.reveal-correct{border-color:#22c55e;background:#f0fdf4;color:#15803d}
+.qz-option.disabled{cursor:default}
+.opt-letter{width:22px;height:22px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:#64748b}
+.qz-option.selected .opt-letter{background:#2563eb;color:#fff}
+.qz-option.correct .opt-letter,.qz-option.reveal-correct .opt-letter{background:#22c55e;color:#fff}
+.qz-option.wrong .opt-letter{background:#ef4444;color:#fff}
+.qz-feedback{margin-top:12px;padding:10px 14px;border-radius:7px;font-size:13px;font-weight:500}
+.qz-feedback.correct{background:#dcfce7;color:#15803d}
+.qz-feedback.wrong{background:#fee2e2;color:#dc2626}
+.qz-result{text-align:center;padding:32px 20px}
+.qz-result .result-icon{font-size:52px;margin-bottom:12px}
+.qz-result h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.qz-result .score-display{font-size:40px;font-weight:800;margin:12px 0}
+.qz-result .score-display.pass{color:#16a34a}
+.qz-result .score-display.fail{color:#dc2626}
+.qz-result p{font-size:14px;color:#64748b;margin-bottom:18px}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.qz-history{font-size:12px;color:#94a3b8;margin-top:14px}
+/* Checklist */
+.checklist-summary{font-size:13px;color:#64748b;margin-bottom:16px;padding:10px 13px;background:#f8fafc;border-radius:7px}
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:10px 6px;border-bottom:1px solid #f1f5f9;cursor:pointer;border-radius:6px;transition:background .1s}
+.checklist-item:hover{background:#f8fafc}
+.check-box{width:18px;height:18px;border:2px solid #d1d5db;border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:11px}
+.checklist-item.checked .check-box{background:#22c55e;border-color:#22c55e;color:#fff}
+.check-label{font-size:13.5px;color:#374151;line-height:1.5}
+.checklist-item.checked .check-label{color:#94a3b8;text-decoration:line-through}
+/* Capstone */
+.capstone-intro{background:#fef9c3;border:1px solid #fde68a;border-radius:8px;padding:14px 18px;margin-bottom:20px;font-size:13.5px;color:#713f12;line-height:1.65}
+.capstone-scenario{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:20px;font-size:13.5px;color:#374151;line-height:1.7;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+@media(max-width:600px){
+  .top-bar{flex-wrap:wrap;gap:8px}
+  .top-bar-title{font-size:11px}
+  .unit-select{max-width:100%;flex-basis:100%;order:2}
+  .top-bar-progress{order:3}
+  .tab-content{padding:16px 14px}
+  .unit-header{padding:16px 14px 0}
+  .tab-bar{padding:12px 14px 0}
+}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <span class="top-bar-title">Security &amp; Intel</span>
+  <select class="unit-select" id="unitNav" onchange="selectUnitFromDrop(this)"></select>
+  <div class="top-bar-progress">
+    <div class="overall-bar"><div class="overall-fill" id="overallFill" style="width:0%"></div></div>
+    <span class="overall-label" id="overallLabel">0%</span>
+  </div>
+</div>
+<main class="main">
+  <div class="unit-header">
+    <div class="unit-label" id="unitLabel"></div>
+    <h2 id="unitTitle"></h2>
+    <p class="unit-sub" id="unitSub"></p>
+  </div>
+  <div class="tab-bar" id="tabBar"></div>
+  <div class="tab-content" id="tabContent"></div>
+</main>
+<script>
+'use strict';
+// ── UNITS DATA ────────────────────────────────────────────────────────────────
+var PASS_SCORE = 4; // out of 5
+
+var UNITS = [
+{
+  id:1, title:'The One Rule & How to Operate', sub:'The operating system for everything that follows',
+  learn:[
+    {title:'The One Rule', rule:'Be boring, documented, and clean. Assume you are observed and give them nothing usable. Turn any genuine surveillance into evidence for the proper authority. Win on legitimacy and patience — never on escalation.'},
+    {title:'5-Step Operating Procedure', table:{
+      cols:['Step','Action','Why'],
+      rows:[
+        ['1','Calibrate first — signal or fear?','Most concerns resolve here as anxiety'],
+        ['2','Build threat picture with ACH','Disconfirm hypotheses; don\'t confirm fears'],
+        ['3','Route to the right domain','Physical / digital / legal / strategic'],
+        ['4','Convert to the right output','Documentation artifact, checklist, or log-and-wait'],
+        ['5','Pressure-test any action','How does this look to a neutral third party?']
+      ]
+    }},
+    {title:'Hard Boundaries — Never Cross These', list:[
+      '<strong>Detect and document — never operate.</strong> No counter-surveillance ops, no following, no confronting.',
+      '<strong>No offensive or illegal capability.</strong> No unauthorized access, no covert recording breaking local law, no evidence destruction.',
+      '<strong>Professional-first.</strong> Framework gives concepts; licensed professionals give jurisdiction-specific judgment.',
+      '<strong>Coordinated covert targeting:</strong> recognize → protect network → document cut-outs → escalate to counsel/authorities. Never mirror adversary methods.'
+    ]},
+    {title:'The Pressure-Test Question', list:[
+      '<em>&ldquo;How does this look to a neutral third party — a judge, the police, a mediator? Does it give the adversary a confrontation, a narrative, or new information?&rdquo;</em>',
+      'If yes to any of those three: default to restraint and documentation.'
+    ]}
+  ],
+  practice:[
+    {q:'State the one governing rule in your own words.',a:'Be boring, documented, and clean. Assume you are observed and give them nothing usable. Turn genuine surveillance into evidence for the proper authority. Win on legitimacy and patience — never on escalation.'},
+    {q:'List the 5 steps of the operating procedure in order. Why must Step 1 never be skipped?',a:'1-Calibrate / 2-ACH threat picture / 3-Route to domain / 4-Right output / 5-Pressure-test. Skip Step 1 and you may run a full threat-analysis on what is actually anxiety, wasting effort and changing behavior in ways that signal and escalate.'},
+    {q:'You notice a car that has been behind you through four turns. Before doing anything else, what is Step 1 — and what question does it require?',a:'Step 1 is calibration. The question: "What specifically, right now, triggered this?" Is there a concrete present stimulus, or is this a recurring future-tense worry?'},
+    {q:'A friend suggests following someone to get a plate number. Which hard boundary does this violate, and what is the correct alternative?',a:'The "detect and document — never operate" boundary. Correct alternative: observe passively, log the vehicle\'s plate if safely and lawfully visible from where you already are, hand that log to counsel.'},
+    {q:'Describe the pressure-test question. Give one example of an action that would fail it and one that would pass it.',a:'The question: "How does this look to a neutral third party? Does it give the adversary a confrontation, a narrative, or new information?" Fails: sending an aggressive message. Passes: adding a contemporaneous entry to your incident log.'}
+  ],
+  quiz:[
+    {q:'What is the FIRST step of the 5-step operating procedure?',options:['Route to the right domain','Calibrate first — signal or fear?','Build threat picture with ACH','Pressure-test any action'],answer:'Calibrate first — signal or fear?'},
+    {q:'Which of these is NOT one of the four hard boundaries?',options:['Detect and document — never operate','Run a counter-surveillance route to verify threats','No offensive or illegal capability','Professional-first on anything specialized'],answer:'Run a counter-surveillance route to verify threats'},
+    {q:'The pressure-test question asks whether your action gives the adversary which three things?',options:['A legal advantage, a witness, or new resources','A timeline, a motive, or new evidence','A confrontation, a narrative, or new information','A distraction, a delay, or new allies'],answer:'A confrontation, a narrative, or new information'},
+    {q:'What is the correct response when calibration returns INDICATOR ELEVATED?',options:['Confront the adversary immediately','Run a surveillance detection route','Change all your routines dramatically','Formal documentation for counsel now; route to domain reference; no self-directed action'],answer:'Formal documentation for counsel now; route to domain reference; no self-directed action'},
+    {q:'Why must Step 1 (calibration) never be skipped?',options:['Counsel must be notified before any assessment begins','It is legally required before taking any action','Most concerns resolve here as anxiety; skipping wastes effort and may cause escalation','Calibration is required to open the correct reference file'],answer:'Most concerns resolve here as anxiety; skipping wastes effort and may cause escalation'}
+  ],
+  checklist:[
+    'Can state the one governing rule without prompting',
+    'Can list all 5 operating steps in order from memory',
+    'Can recite the pressure-test question verbatim',
+    'Can name the four hard boundaries',
+    'Understands why Step 1 cannot be skipped'
+  ]
+},
+{
+  id:2, title:'Judgment & Threat Calibration', sub:'de Becker · Heuer · Van Horne/Riley · Just 2 Seconds',
+  learn:[
+    {title:'True Fear vs. Worry (de Becker)', table:{
+      cols:['','True Fear','Worry / Anxiety'],
+      rows:[
+        ['Onset','Sudden','Sustained, recurring'],
+        ['Specificity','Specific, tied to a present stimulus','Vague, future-tense'],
+        ['Trigger','Something actually present','Self-generated'],
+        ['Behavior','Quiets when you act or stimulus leaves','Loops regardless of action']
+      ]
+    }},
+    {title:'Operating Rule', list:[
+      'Ask: <em>What specifically, right now, triggered this?</em>',
+      'If there is no concrete present stimulus → name it as anxiety.',
+      'Do not change behavior based on anxiety alone.'
+    ]},
+    {title:'Pre-Incident Indicators (PINs) — 7 to memorize', table:{
+      cols:['PIN','What it looks like'],
+      rows:[
+        ['Forced teaming','"We\'re in this together" — manufactured "we" to create premature trust'],
+        ['Charm and niceness','Charm is a verb, a strategy; unusual helpfulness in a dispute context'],
+        ['Too many details','Over-explaining presence or story; truth doesn\'t over-justify'],
+        ['Typecasting','Small insult to make you prove yourself'],
+        ['Loan sharking','Unsolicited help that creates a sense of obligation'],
+        ['Unsolicited promise','"I promise I\'m not going to ask you anything." Flags the very thing denied.'],
+        ['Discounting "no"','Anyone who won\'t accept "no" is seeking control. <strong>The single most reliable cue.</strong>']
+      ]
+    }},
+    {title:'Left of Bang — 6 Behavioral Domains', table:{
+      cols:['Domain','What it reads'],
+      rows:[
+        ['Kinesics','Body language: dominance, submission, discomfort, interest'],
+        ['Biometrics','Involuntary autonomic responses (can\'t be faked): flushing, sweating, pupil dilation'],
+        ['Proxemics','Use of space: who moves toward, away from, or synchronizes with whom'],
+        ['Geographics','How people relate to their environment — habitual areas, anchor points, natural lines of drift'],
+        ['Iconography','Chosen symbols (tattoos, clothing, flags) — deliberate and maskable'],
+        ['Atmospherics','Collective mood; an atmospheric shift ("too quiet") is the key alarm']
+      ]
+    }},
+    {title:'Combat Rule of Three', list:[
+      'When you observe <strong>three anomalies or cues</strong>, you must decide — do not wait for more information.',
+      'A single cue is rarely enough; a cluster of three crosses the decision threshold.'
+    ]},
+    {title:'Cooper\'s Color Code', table:{
+      cols:['Color','State','Goal?'],
+      rows:[
+        ['White','Switched off, oblivious','No — where victims are'],
+        ['Yellow','Relaxed alertness; aware, no specific threat','Yes — live here day-to-day'],
+        ['Orange','Specific anomaly has attention; forming contingency plan','Only when warranted'],
+        ['Red','Plan executes on a trigger','Only when warranted']
+      ]
+    }},
+    {title:'Heuer — Cognitive Biases to Fight', list:[
+      '<strong>Confirmation bias:</strong> once you suspect surveillance, every parked car confirms it',
+      '<strong>Availability/vividness:</strong> one dramatic event outweighs a large base of nothing',
+      '<strong>Anchoring:</strong> first scary interpretation sticks and resists revision',
+      '<strong>Proportionality bias:</strong> big effects feel like they need big causes',
+      '<strong>Misreading randomness:</strong> coincidences cluster naturally'
+    ]},
+    {title:'ACH — Key Inversion', list:[
+      'List ALL plausible hypotheses — <em>including the innocent ones</em>.',
+      'For each evidence item: mark C (consistent), I (inconsistent), or N (not applicable).',
+      '<strong>KEY:</strong> try to <em>disconfirm</em> each hypothesis. The one with the <em>fewest inconsistencies</em> survives.',
+      'Identify <em>diagnostic</em> observations — those that get different marks across hypotheses.',
+      'State your conclusion AND what single fact would flip it.',
+      '<em>An assessment you cannot disconfirm is not an assessment — it is a belief.</em>'
+    ]},
+    {title:'Calibration Verdicts — Always Produce One', table:{
+      cols:['Verdict','Meaning','Response'],
+      rows:[
+        ['ANXIETY','No present trigger, no baseline deviation, fails ACH','Name it; address uncertainty; change nothing; do not alarm household'],
+        ['INDICATOR, LOW','One real anomaly; innocent hypotheses not ruled out','Start incident log; gather only diagnostic observations; tell counsel at next contact'],
+        ['INDICATOR, ELEVATED','Multiple independent anomalies; innocent hypotheses losing','Formal documentation for counsel now; route to domain reference; no self-directed action'],
+        ['CREDIBLE SAFETY THREAT','Any sign of risk of physical harm','Counsel + local authorities now; evidence-first']
+      ]
+    }}
+  ],
+  practice:[
+    {q:'What distinguishes true fear from worry/anxiety? Name three differentiators.',a:'1. Onset: true fear is sudden; anxiety is sustained. 2. Specificity: true fear is tied to a concrete present stimulus; anxiety is vague and future-tense. 3. Behavior: true fear quiets when you act; anxiety loops regardless of action.'},
+    {q:'Which Pre-Incident Indicator is the single most reliable cue that someone is seeking control?',a:'Discounting the word "no." Anyone who won\'t accept "no" is seeking control. Overriding your refusal reveals the actual agenda: compliance, not rapport.'},
+    {q:'You are in a café. A man enters, sits with his back to the wall, scans the room, and orders nothing for 10 minutes. Which three Left-of-Bang domains are most active?',a:'Kinesics (deliberate scanning), Geographics (anchor point choice — back-to-wall signals familiarity), and Atmospherics (if others react to his presence, that shift is itself a cue).'},
+    {q:'What is the ACH key inversion, and why does it work better than looking for confirming evidence?',a:'Try to disconfirm each hypothesis; the one with the fewest inconsistencies survives. Weak evidence is "consistent" with almost everything — consistency proves little. Only inconsistency kills a hypothesis.'},
+    {q:'What is the day-to-day target awareness state in Cooper\'s Color Code, and why is permanent Orange a problem?',a:'Yellow — relaxed alertness, sustainable indefinitely. Permanent Orange cannot be maintained without exhaustion, and chronic high alertness with no specific trigger is itself a sign of anxiety.'}
+  ],
+  quiz:[
+    {q:'Which Pre-Incident Indicator is the single most reliable cue that someone is seeking control?',options:['Forced teaming','Loan sharking','Too many details','Discounting the word "no"'],answer:'Discounting the word "no"'},
+    {q:'In Cooper\'s Color Code, which state is the sustainable day-to-day default?',options:['White — switched off, oblivious','Orange — a specific anomaly has your attention','Yellow — relaxed alertness; aware, no specific threat','Red — ready to execute on a trigger'],answer:'Yellow — relaxed alertness; aware, no specific threat'},
+    {q:'What is the KEY inversion in Heuer\'s Analysis of Competing Hypotheses?',options:['Start with the most likely hypothesis and confirm it with evidence','Weight evidence by vividness to find the strongest signal','Try to disconfirm each hypothesis; the one with fewest inconsistencies survives','List only the two most plausible hypotheses to stay focused'],answer:'Try to disconfirm each hypothesis; the one with fewest inconsistencies survives'},
+    {q:'True fear differs from worry/anxiety because true fear is...',options:['Chronic and recurring, building over time','Vague and future-tense with no present trigger','Self-generated and focused on "what if" scenarios','Sudden, specific, and tied to something actually present'],answer:'Sudden, specific, and tied to something actually present'},
+    {q:'The Combat Rule of Three states you must decide when you observe...',options:['A single clear indicator from any domain','Two independent witnesses to the same event','Three anomalies or cues — do not wait for more','Five confirmed deviations from baseline'],answer:'Three anomalies or cues — do not wait for more'}
+  ],
+  checklist:[
+    'Can distinguish true fear from anxiety with three differentiators',
+    'Can name all 7 Pre-Incident Indicators from memory',
+    'Can name all 6 Left-of-Bang domains',
+    'Can describe all four Cooper Color Code states and the day-to-day target',
+    'Can explain the ACH key inversion (disconfirm, not confirm)',
+    'Can produce all four calibration verdicts and their responses',
+    'Understands why permanent Orange/Red signals anxiety, not threat response'
+  ]
+},
+{
+  id:3, title:'Legal Exposure & Asset Protection', sub:'Lubet & Lore · Adkisson & Riser',
+  learn:[
+    {title:'The Highest-Probability Threat Surface', list:[
+      'In any situation touching the law, you are far more likely to be damaged by <strong>a deposition answer, a discoverable message, or a poorly structured asset</strong> than by anything physical.',
+      'This makes you a harder legal target — it does not replace your lawyer.'
+    ]},
+    {title:'Lubet\'s Witness-Evaluation Triad', table:{
+      cols:['Axis','What to surface'],
+      rows:[
+        ['Factual weaknesses','Parts of your account that are thin, unfavorable, or unprovable'],
+        ['Evidentiary problems','What you "know" that may be inadmissible, hearsay, or unsupported by a document'],
+        ['Credibility problems','Prior statements, history, or demeanor a cross-examiner can use to make you look unreliable']
+      ]
+    }},
+    {title:'How Cross-Examination Works', list:[
+      'Cross is built from <strong>leading questions</strong> designed to get "yes" or "no." The cross-examiner controls the narrative.',
+      '<strong>Impeachment</strong> is the core weapon: showing your in-court statement conflicts with a prior statement.',
+      'You do not need to have lied — small drift between what you said in March and in court is enough to dent credibility.',
+      '<strong>Every prior statement you have ever made is potential impeachment material.</strong>'
+    ]},
+    {title:'The 7 Strong-Client Rules', list:[
+      '<strong>1.</strong> Answer only the question asked. Then stop.',
+      '<strong>2.</strong> "I don\'t recall" is legitimate when true.',
+      '<strong>3.</strong> Never guess, estimate, or speculate unless explicitly asked.',
+      '<strong>4.</strong> Tell your lawyer everything — <em>especially the bad facts.</em>',
+      '<strong>5.</strong> Don\'t memorize a script; know the truth.',
+      '<strong>6.</strong> Demeanor is evidence. Lubet\'s triad: <em>integrity</em>, <em>confidence</em>, <em>consideration</em>.',
+      '<strong>7.</strong> Documents beat memory. Contemporaneous records are the most credible.'
+    ]},
+    {title:'Operational Rules for Today', list:[
+      '<strong>Assume everything you write is discoverable</strong> and will be read aloud in court. Never write in anger.',
+      '<strong>Preserve, never destroy.</strong> Deleting potentially relevant material is spoliation — far worse than the content.',
+      '<strong>Build the contemporaneous record now.</strong> Logs made in real time carry weight that reconstructions never will.'
+    ]},
+    {title:'Asset Protection — Core Concepts', list:[
+      '<strong>The Lawrence lesson:</strong> a civil dispute became years in prison because the litigant moved assets offshore after the claim arose. <em>Don\'t be Lawrence.</em>',
+      '<strong>Timing is everything.</strong> Steps taken after a claim arises are fraudulent transfers — they will be unwound.',
+      '<strong>Insurance is the first and most underrated layer</strong> — funds the defense, never a fraudulent transfer.',
+      '<strong>Documentation beats secrecy.</strong> A structure you can explain openly to a judge survives; one that exists to hide does not.'
+    ]},
+    {title:'The 4 Litigant\'s Asset Rules', list:[
+      '<strong>1.</strong> Change nothing structural without counsel\'s written sign-off.',
+      '<strong>2.</strong> Don\'t commingle personal, household, and business finances.',
+      '<strong>3.</strong> Privacy (reducing public harvest) ≠ hiding from lawful discovery.',
+      '<strong>4.</strong> Insurance review is a free, clean, high-value move available right now.'
+    ]}
+  ],
+  practice:[
+    {q:'List Lubet\'s three-axis witness evaluation framework. Why run yourself through it before the adversary does?',a:'Factual weaknesses, evidentiary problems, credibility problems. Running yourself through it first surfaces vulnerabilities before the adversary exploits them — giving counsel the chance to prepare. Surprises in court cannot be managed; known weaknesses can.'},
+    {q:'Why is a small inconsistency between what you said in March and what you say in court damaging — even if neither was a lie?',a:'Impeachment does not require proving a lie. It only requires showing your account changed. A cross-examiner reads both statements aloud and asks: "Which is true?" That inconsistency shifts credibility regardless of honesty.'},
+    {q:'You receive a subpoena and are tempted to delete a text thread that looks bad. What is the correct action and why?',a:'Preserve everything. Deleting potentially relevant material can be spoliation of evidence — far worse than the content and read by courts as consciousness of guilt. Preserve and ask counsel.'},
+    {q:'A litigant moves all liquid assets to an offshore trust the week before a ruling. What legal doctrine makes this dangerous?',a:'Fraudulent transfer law. Any move that looks like hiding assets from a known or foreseeable creditor will be unwound. Evasive answers about such moves can result in contempt and imprisonment (the Lawrence case).'},
+    {q:'Your lawyer asks about weaknesses in your account. You downplay an unfavorable email. Which rule does this violate?',a:'Rule 4: tell your lawyer everything, especially the bad facts. Downplaying the email withholds exactly what counsel needs to manage it — and guarantees a surprise the adversary is better prepared for than your lawyer.'}
+  ],
+  quiz:[
+    {q:'Which of Lubet\'s witness-evaluation axes covers prior statements a cross-examiner can exploit?',options:['Factual weaknesses','Evidentiary problems','Procedural vulnerabilities','Credibility problems'],answer:'Credibility problems'},
+    {q:'The "Lawrence lesson" in asset protection teaches that...',options:['Offshore trusts are the most effective way to protect assets','Insurance is too expensive as a first layer','Asset moves after a claim arises are fraudulent transfers that can result in contempt and imprisonment','Separation of ownership always protects assets in litigation'],answer:'Asset moves after a claim arises are fraudulent transfers that can result in contempt and imprisonment'},
+    {q:'Which strong-client rule is violated when you downplay a bad fact to your lawyer?',options:['Rule 1: Answer only the question asked','Rule 3: Never guess or speculate','Rule 4: Tell your lawyer everything, especially the bad facts','Rule 7: Documents beat memory'],answer:'Rule 4: Tell your lawyer everything, especially the bad facts'},
+    {q:'In cross-examination, "impeachment" means...',options:['Challenging the admissibility of evidence','Questioning the opposing lawyer\'s conduct','Showing your in-court statement conflicts with a prior statement','Introducing new evidence that contradicts the other side'],answer:'Showing your in-court statement conflicts with a prior statement'},
+    {q:'Lubet\'s demeanor triad for a credible witness consists of...',options:['Clarity, brevity, and composure','Honesty, directness, and empathy','Accuracy, precision, and credibility','Integrity, confidence, and consideration'],answer:'Integrity, confidence, and consideration'}
+  ],
+  checklist:[
+    'Can name Lubet\'s three-axis witness evaluation framework',
+    'Can list all 7 strong-client rules from memory',
+    'Can describe Lubet\'s demeanor triad (integrity, confidence, consideration)',
+    'Understands why every prior statement is potential impeachment material',
+    'Understands the fraudulent transfer risk and the Lawrence lesson',
+    'Knows the difference between privacy (lawful) and hiding assets from discovery (not lawful)',
+    'Can state the four litigant\'s asset rules'
+  ]
+},
+{
+  id:4, title:'Surveillance Detection & Documentation', sub:'Magee / ACM IV · Left of Bang',
+  learn:[
+    {title:'Scope Boundary', rule:'Read to detect and document — never to operate. Documented surveillance is evidence you hand to the right party (lawyer, police, HR). Running your own counter-surveillance operation converts a defensible position into a liability.'},
+    {title:'What Surveillance Actually Looks Like', list:[
+      'The observable tension: the watcher must stay close enough to see you and far enough not to be seen.',
+      '<strong>The detectable moments are the transitions</strong> — when you stop, turn, or enter a building and the watcher must react.',
+      '<strong>Three-strikes threshold:</strong> same person or vehicle in different locations over time and distance, where coincidence becomes implausible.'
+    ]},
+    {title:'Foot / Static Indicators', list:[
+      'Adjusting pace or activity to match yours (mirroring)',
+      'Present at multiple unrelated stops across your day',
+      'Poor "cover for action/status" — someone whose presence doesn\'t fit the baseline',
+      'Sudden reaction to your movement: turning away, raising a phone, abrupt stops'
+    ]},
+    {title:'Vehicle Indicators', list:[
+      'Maintains position through several unrelated turns',
+      '<strong>Hand-offs:</strong> one vehicle drops back as another takes position (a "floating box" — sign of a team)',
+      'Parked with a view of your exit; occupants never exit',
+      'Same plate, make, or color recurring across days and locations'
+    ]},
+    {title:'The Detect-and-Document Loop — 6 Steps', table:{
+      cols:['Step','Action'],
+      rows:[
+        ['1','Observe passively, change nothing'],
+        ['2','Log immediately: date, time, location, direction, description, baseline deviation, any lawful evidence'],
+        ['3','Corroborate across time — a single entry is an anecdote; the log\'s power is the pattern'],
+        ['4','Vary nothing theatrically — mild, natural route variation is fine; evasive driving is not'],
+        ['5','Hand to counsel — documented surveillance is a legal instrument'],
+        ['6','Protect the household — brief family/staff: notice, don\'t engage, tell you, you log it']
+      ]
+    }},
+    {title:'Why Restraint Is the Doctrine', list:[
+      'Detection is for documentation; documentation is for counsel.',
+      'Counter-action converts you from victim to participant in a conflict you were winning by being the clean party.',
+      'If you can prove surveillance, you have a powerful, sympathetic fact. Don\'t trade it for a confrontation.'
+    ]}
+  ],
+  practice:[
+    {q:'Why are transitions the most detectable moments in a surveillance operation?',a:'The watcher must maintain contact without being detected. During transitions, they must decide: stop when you stop, pass and risk losing you, or park and hold the exit. Each decision requires observable movement that breaks their cover.'},
+    {q:'You notice the same grey sedan near your office two days in a row. Walk through the correct response.',a:'Step 1: Observe passively, change nothing. Step 2: Log immediately — date, time, location, vehicle details. Step 3: Note it\'s the second observation — begin tracking the pattern. Step 4: No theatrical action. Step 5: If a third sighting occurs, bring the log to counsel.'},
+    {q:'A friend suggests a complicated unpredictable route home to see if the car follows. Why is this wrong?',a:'A surveillance detection route signals to the watcher their effort is working — giving them information about your awareness state. It forecloses clean observation and can look paranoid to a neutral third party.'},
+    {q:'What is a floating box and what does it indicate?',a:'A floating box is a vehicle hand-off: one surveillance vehicle drops back as another takes position. It indicates a team, not a solo operator — a resourced, coordinated effort requiring at minimum INDICATOR ELEVATED and counsel immediately.'},
+    {q:'In one sentence, why is documented surveillance more valuable left in a log than acted on directly?',a:'Documented surveillance is legal evidence your attorney can use for protective orders — acting on it destroys that asset, converts you from a victim to a participant, and hands the adversary a narrative.'}
+  ],
+  quiz:[
+    {q:'The most detectable moments in a surveillance operation are...',options:['When the subject is stationary at home','During routine activities like grocery shopping','Transitions — when you stop, turn, or enter a building','When driving at highway speed'],answer:'Transitions — when you stop, turn, or enter a building'},
+    {q:'A "floating box" in surveillance means...',options:['A stationary vehicle parked with a view of your exit','A vehicle that maintains position through several turns','A hand-off between surveillance vehicles as one drops back and another takes position','A drone-based aerial surveillance method'],answer:'A hand-off between surveillance vehicles as one drops back and another takes position'},
+    {q:'When you notice a possible surveillance indicator, the correct immediate action is...',options:['Vary your route dramatically to confirm the tail','Confront the suspected watcher to deter them','Call police immediately','Observe passively, change nothing, and log it immediately'],answer:'Observe passively, change nothing, and log it immediately'},
+    {q:'The "three-strikes threshold" means surveillance is worth logging when you see the same person or vehicle...',options:['Once — any sighting warrants documentation','Twice — a pattern requires two data points','Three or more times in different, unrelated locations where coincidence becomes implausible','Five times to be statistically certain'],answer:'Three or more times in different, unrelated locations where coincidence becomes implausible'},
+    {q:'Why should you NOT take a complicated route to test if you\'re being followed?',options:['It is illegal to change your route','It signals to the watcher their effort is working and gives them information','It might cause you to lose the surveillance team','It violates the hard boundary against confrontation'],answer:'It signals to the watcher their effort is working and gives them information'}
+  ],
+  checklist:[
+    'Can state the scope boundary (detect and document — never operate)',
+    'Can name the four foot/static surveillance indicators',
+    'Can name the four vehicle surveillance indicators',
+    'Can walk through all six steps of the detect-and-document loop',
+    'Understands what a "floating box" indicates (team surveillance)',
+    'Can explain in one sentence why restraint produces better outcomes than counter-action'
+  ]
+},
+{
+  id:5, title:'Digital Security & Privacy', sub:'Bazzell · Mitnick · Snowden',
+  learn:[
+    {title:'The Goal', list:[
+      'Reduce what the adversary can lawfully buy or harvest, and close the easy attack paths.',
+      'This is privacy and hygiene — <em>not</em> hiding assets from lawful discovery, and <em>not</em> accessing anyone else\'s data.'
+    ]},
+    {title:'The Mental Model (Snowden)', list:[
+      '<strong>Metadata is the prize.</strong> Who, when, where, how often — even without content. Location history, contact graph, and timing patterns reveal more than messages themselves.',
+      '<strong>Centralized data is one subpoena, breach, or purchase away.</strong>',
+      '<strong>Convenience is the trade.</strong> Every "sign in with," every always-on location service, every linked account widens the surface.'
+    ]},
+    {title:'Tier 1 — Do This Week', table:{
+      cols:['Action','Why it matters'],
+      rows:[
+        ['Password manager + unique passwords everywhere','Reuse = one breach unlocks every account'],
+        ['App-based 2FA (not SMS) on email, finance, primary accounts','SMS is interceptable and SIM-swappable'],
+        ['Secure the recovery paths','Most breaches use password reset, not the password itself'],
+        ['Audit and lock down social media','Old posts are impeachment material AND intelligence for adversaries'],
+        ['Phishing/pretext awareness for the whole household','The cheapest PI technique is a convincing call or email']
+      ]
+    }},
+    {title:'Tier 2 — This Month', table:{
+      cols:['Action','Why it matters'],
+      rows:[
+        ['Data-broker removal','Brokers are where a PI starts — your address, relatives, phone for a few dollars'],
+        ['Compartmentalize identity','Separate email, VoIP number, and address per purpose'],
+        ['Freeze your credit','Blocks a common pretext and identity-probe vector'],
+        ['Device hardening','Full-disk encryption, strong passcode, auto-lock, permission audit'],
+        ['Review account sessions and connected apps','Kick unknown sessions; revoke third-party access']
+      ]
+    }},
+    {title:'Tier 3 — Ongoing Posture', list:[
+      'Audit IoT devices, fitness trackers, DNA kits, financial aggregators',
+      'Reduce metadata generation: ad-ID off, location history off, selective cloud backup',
+      'Address family vulnerabilities — your privacy is only as strong as your most-exposed household member',
+      'Stop volunteering real data; use compartmentalized identities for new exposure'
+    ]},
+    {title:'Secure Communications', list:[
+      '<strong>Encrypt by default.</strong> Treat E2E messaging as the baseline, not a special measure.',
+      '<strong>Email is a postcard.</strong> Treat any non-E2E email as readable and discoverable.',
+      '<strong>Keep counsel communications privileged</strong> — don\'t forward, don\'t loop in third parties (that can waive privilege).',
+      '<strong>In a family dispute:</strong> check for lingering location-sharing (Find My, Google location, connected-car apps, shared-album metadata).',
+      '<strong>Assume employer devices are monitored.</strong> Never conduct sensitive matters on a device you don\'t control.'
+    ]},
+    {title:'Legal Cautions', list:[
+      '<strong>Everything digital is potential evidence</strong> for and against you. Hardening reduces adversary harvest — it does not mean destroying your own records.',
+      '<strong>Never delete to evade discovery.</strong>',
+      '<strong>Don\'t install spyware on anyone</strong> — often illegal; evidence against you; inverts clean-hands advantage.',
+      '<strong>Don\'t access accounts that aren\'t yours</strong> — even with a remembered password. Unauthorized access is a crime.',
+      '<strong>If your device may be compromised:</strong> document first. A factory reset destroys evidence.'
+    ]}
+  ],
+  practice:[
+    {q:'According to Snowden, why is metadata "the prize" even when message content is encrypted?',a:'Metadata reveals your contact graph, location history, and timing patterns — who you talk to, when, how often, and from where. These patterns reveal relationships and behaviors even when message content is unreadable.'},
+    {q:'Why does Bazzell rank data-broker removal as the single highest-impact privacy action?',a:'Data brokers are the first stop for any PI or hostile information-gatherer — for a few dollars they can purchase your current address, phone, relatives\' names, and recent history.'},
+    {q:'You share an iCloud family account with your spouse, and the dispute is with your spouse. Name three specific things to check.',a:'1. Change the iCloud password and sign out all devices you don\'t control. 2. Check for and disable active location sharing (Find My People). 3. Audit shared photo albums — metadata includes timestamps and location data.'},
+    {q:'You are in litigation and want to use Bazzell\'s data disinformation technique. Is this safe?',a:'Not safe in litigation. Removal is always safe. Disinformation — entering false data — is not safe: never put false information on anything official, sworn, or legally required. Rule: remove and minimize, not falsify.'},
+    {q:'You suspect your work laptop may have been used to monitor your personal communications. What is the correct first action?',a:'Document first — do not factory-reset or wipe the device. A reset destroys evidence. Stop using it for sensitive matters immediately. This is a forensic and counsel matter.'}
+  ],
+  quiz:[
+    {q:'According to Snowden, what is "the prize" for surveillance systems?',options:['Encrypted message content','Password databases and credential stores','Social media posts and public profiles','Metadata — who, when, where, how often — even without content'],answer:'Metadata — who, when, where, how often — even without content'},
+    {q:'Bazzell identifies this as the single biggest digital risk factor:',options:['Using unsecured public Wi-Fi networks','Password reuse across multiple accounts','Enabling location services on mobile devices','Cloud backup of sensitive documents'],answer:'Password reuse across multiple accounts'},
+    {q:'Why is SMS-based two-factor authentication weaker than an authenticator app?',options:['SMS codes expire too quickly','Authenticator apps work offline','SMS 2FA is only compatible with older devices','SMS can be intercepted and phone numbers can be SIM-swapped'],answer:'SMS can be intercepted and phone numbers can be SIM-swapped'},
+    {q:'In litigation, using Bazzell\'s data disinformation technique (entering false info into broker profiles) is...',options:['Always safe — it only affects commercial data brokers','Recommended as the single most effective privacy technique','Unsafe — never put false information on anything official, sworn, or legally required','Illegal under all circumstances'],answer:'Unsafe — never put false information on anything official, sworn, or legally required'},
+    {q:'If you suspect your device is compromised, the correct first action is...',options:['Factory reset it immediately to remove any malware','Run an antivirus scan and delete suspicious files','Change all passwords from that device right away','Document first and preserve the device — it may contain evidence of the compromise'],answer:'Document first and preserve the device — it may contain evidence of the compromise'}
+  ],
+  checklist:[
+    'Can explain why metadata is the prize (Snowden model)',
+    'Can list all five Tier 1 actions from memory',
+    'Understands why SMS 2FA is weaker than app-based 2FA',
+    'Understands the litigant\'s caution on the disinformation technique (remove, don\'t falsify)',
+    'Can describe what to check/change on shared family accounts in a dispute',
+    'Knows the rule: harden to reduce adversary harvest; never delete to evade discovery',
+    'Understands why a suspected compromised device must be preserved, not wiped'
+  ]
+},
+{
+  id:6, title:'Strategy & Adversarial Reasoning', sub:'Sun Tzu · Clausewitz · Liddell Hart · Boyd · Mao · Trinquier · Nagl',
+  learn:[
+    {title:'Read for the Logic, Not the Tactics', rule:'These are works about armed conflict. What is borrowed is their reasoning about operating from a defensive position and winning through patience and legitimacy. Your "weapons" are documentation, procedure, legitimacy, and time.'},
+    {title:'Sun Tzu — The Operating System', table:{
+      cols:['Principle','Applied meaning'],
+      rows:[
+        ['Win without fighting','Best outcome: resolution that never requires the decisive confrontation'],
+        ['Attack the plan first','Undermine the adversary\'s narrative before any head-on clash'],
+        ['Know yourself and the enemy','Most effort is intelligence — knowing your own weaknesses before the adversary exploits them'],
+        ['Don\'t act from anger','The adversary often wants the emotional reaction — it creates evidence and shifts sympathy'],
+        ['Formlessness','Give the opponent nothing to attack. "Boring, documented, clean" presents no exploitable shape'],
+        ['Win first, then fight','Preparation decides the outcome before the engagement']
+      ]
+    }},
+    {title:'Clausewitz — The Texture of Long Conflict', list:[
+      '<strong>Friction:</strong> everything is harder, slower, and messier than planned. Patience and stamina are strategic assets.',
+      '<strong>The culminating point:</strong> every attack overextends past a point. An adversary who over-litigates or harasses passes their culminating point — that becomes your evidence.',
+      '<strong>"War is the continuation of politics."</strong> Keep the real objective in view — don\'t let the fight become an end in itself.'
+    ]},
+    {title:'Liddell Hart — The Indirect Approach', list:[
+      '<strong>The object of strategy is dislocation, not battle.</strong>',
+      '<strong>Follow the line of least expectation.</strong> The moment a line meets hardening resistance, stop.',
+      '<strong>Leave a desperate foe an outlet.</strong> Cornered adversaries fight hardest. A reasonable settlement path is strategy, not weakness.',
+      '<strong>A strategy that depends on one decisive stroke is brittle.</strong>'
+    ]},
+    {title:'Boyd / OODA — Tempo and Decision Cycles', list:[
+      'OODA: <strong>Observe → Orient → Decide → Act</strong>',
+      '<strong>Orientation is the most important step</strong> — your mental model of the situation. Everything downstream depends on it.',
+      '<strong>A common adversary tactic is to force tempo</strong> — urgent demands, artificial deadlines. <em>Refuse the imposed tempo.</em>',
+      '<strong>Stay un-modelable.</strong> Boring, deliberate, and patient is hard to manipulate.'
+    ]},
+    {title:'Mao — Legitimacy as Center of Gravity', list:[
+      '<strong>The weaker side\'s center of gravity is the population\'s sympathy.</strong> Your "population" is the court, family network, and stakeholders.',
+      '<strong>Discipline is survival; banditry is suicide.</strong> Theatrics, harassment, or dirty tricks destroy legitimacy.',
+      '<strong>Never accept one decisive battle you can lose.</strong> Preserve optionality.'
+    ]},
+    {title:'Trinquier — The Adversary\'s Playbook (read defensively)', list:[
+      '<strong>Modern warfare is an interlocking system.</strong> Expect a coordinated campaign across multiple domains simultaneously.',
+      '<strong>The adversary works through cut-outs.</strong> PIs, fixers, "helpful" new contacts. The person in front of you is usually a node, not the principal.',
+      '<strong>Defensive counter-covert-operations:</strong> map the campaign → document cut-outs → protect your network → let their methods become your evidence → never mirror them.'
+    ]},
+    {title:'The 7-Point Synthesis', table:{
+      cols:['#','Principle'],
+      rows:[
+        ['1','Legitimacy is the center of gravity. Protect it above any tactical win.'],
+        ['2','Patience beats force. Time favors the clean, documented, composed party.'],
+        ['3','Refuse the offered battle. The fastest way to lose is to give the stronger party the confrontation they want.'],
+        ['4','Accurate Orientation wins. Fight your own bias; know your weak facts; see clearly.'],
+        ['5','Never stake everything on one decisive clash. Preserve optionality.'],
+        ['6','Control emotion. Provocation is a tactic; composure is a countermeasure.'],
+        ['7','Keep the real objective above the fight. The dispute serves your interests — don\'t let it become an end in itself.']
+      ]
+    }}
+  ],
+  practice:[
+    {q:'Sun Tzu: "The victorious strategist only seeks battle after the victory has been won." What does this mean in a dispute?',a:'Preparation — documentation, clean conduct, knowing your own weaknesses — decides the outcome before any confrontation begins. Don\'t enter a dispute you haven\'t already positioned to win.'},
+    {q:'What is Clausewitz\'s "culminating point" and how can it work in your favor?',a:'Every offensive overextends past a point. An adversary who over-litigates, makes unfounded accusations, or engages in misconduct passes their culminating point — generating evidence against them and eroding their legitimacy.'},
+    {q:'Liddell Hart warns against "following the line of hardening resistance." Give a concrete example in a dispute.',a:'You have a strong argument but the adversary has entrenched their position with extensive counter-filings. Continuing to press that specific argument is following the line of hardening resistance. Vary the line while keeping the object.'},
+    {q:'Boyd says Orientation is the most important OODA step. Why does a common adversary tactic involve forcing tempo?',a:'Forcing tempo makes you Decide and Act while your Orientation is incomplete or distorted by stress. The counter: refuse the imposed tempo. Slow down, re-orient, and respond on your timeline and counsel\'s.'},
+    {q:'You discover the adversary is using multiple intermediaries. How does Trinquier\'s framework describe this, and what are the five correct defensive steps?',a:'Trinquier: an interlocking system using cut-outs so the principal stays insulated. Five steps: 1. Map the campaign. 2. Assume cut-outs; trace nothing yourself. 3. Protect the network. 4. Let their methods become your evidence. 5. Never mirror their methods.'}
+  ],
+  quiz:[
+    {q:'Sun Tzu\'s "win without fighting" applied to a dispute means...',options:['Refuse all negotiations to project strength','Use overwhelming force to end the dispute quickly','Wait indefinitely until the adversary depletes their resources','The best outcome is a resolution that never requires the decisive direct confrontation'],answer:'The best outcome is a resolution that never requires the decisive direct confrontation'},
+    {q:'In Boyd\'s OODA loop, which step is identified as the MOST important?',options:['Observe — gathering the complete intelligence picture','Decide — making the right call under pressure','Act — speed of execution wins the tempo contest','Orient — your mental model; everything downstream depends on it'],answer:'Orient — your mental model; everything downstream depends on it'},
+    {q:'Liddell Hart\'s warning against "the line of hardening resistance" means you should...',options:['Keep pressing the same argument until the adversary exhausts their resources','Stop pressing an argument when the adversary has dug in and is well-prepared to defeat it','Avoid all confrontation regardless of your position strength','Only pursue arguments you are certain to win outright'],answer:'Stop pressing an argument when the adversary has dug in and is well-prepared to defeat it'},
+    {q:'According to Mao (applied to a dispute), the weaker side\'s center of gravity is...',options:['Superior information and speed of decision-making','Secrecy and the element of surprise','Overwhelming numbers and financial resources','The population\'s sympathy — legitimacy in the eyes of courts, family, and stakeholders'],answer:'The population\'s sympathy — legitimacy in the eyes of courts, family, and stakeholders'},
+    {q:'Trinquier\'s "interlocking system" concept means a determined adversary will...',options:['Focus all efforts on one decisive legal argument','Reveal intentions through aggressive public statements','Run a coordinated campaign across multiple domains simultaneously','Always use a single cut-out to maintain complete deniability'],answer:'Run a coordinated campaign across multiple domains simultaneously'}
+  ],
+  checklist:[
+    'Can explain Sun Tzu\'s "win first, then fight" in practical terms',
+    'Can define Clausewitz\'s culminating point and explain how it works in your favor',
+    'Can explain Liddell Hart\'s "line of hardening resistance"',
+    'Can explain why Orientation is the most important OODA step',
+    'Can name Mao\'s center of gravity for the weaker party',
+    'Can describe Trinquier\'s cut-out structure and list the five defensive counter-steps',
+    'Can recite all 7 synthesis points from memory'
+  ]
+},
+{
+  id:7, title:'Cyber & Signal Surveillance Defense', sub:'Stalkerware · account/cloud · carrier & RF · trackers — detect, harden, preserve',
+  learn:[
+    {title:'Scope Boundary', rule:'Defensive only. Detect → harden → preserve → hand off. Never operate, intercept, access, or track back — replicating the adversary\'s method is a crime and forfeits the legitimacy you win on. Specialized work (forensic imaging, RF/TSCM sweeps) is professional-first, best retained through counsel for privilege and admissibility.'},
+    {title:'The Loop — run in this order', table:{
+      cols:['Step','Action'],
+      rows:[
+        ['1','Calibrate first (Unit 2) — observed anomaly or anxiety? Demand a specific, observed tell'],
+        ['2','Identify the vector — map the tell to a class (table below)'],
+        ['3','Contain &amp; harden — apply the countermeasure + baseline'],
+        ['4','Preserve BEFORE cleaning — the surveillance left evidence; don\'t wipe it'],
+        ['5','Document — incident log + intake interview'],
+        ['6','Escalate — counsel; authorities/police now if physical safety is in question']
+      ]
+    }},
+    {title:'Vector Table — tell → class → countermeasure → preserve', table:{
+      cols:['Vector','Tell','Countermeasure','Preserve'],
+      rows:[
+        ['Device (spyware)','Heat/battery/data spikes; unknown apps/profiles; tracking follows the device','Clean device + new accounts; never relink old accounts; app-based 2FA','Do NOT reset/wipe — power off, photograph app/profile, image via counsel forensics'],
+        ['Account / cloud','Login alerts; unknown linked devices; location-sharing or mail-forwarding you didn\'t set','From a clean device: revoke sessions, change passwords, kill rogue rules, 2FA off SMS','Screenshot linked devices, login history, forwarding rules before deleting'],
+        ['Network / MITM','Forced onto open Wi-Fi; cert warnings; unknown profile or root cert','Avoid untrusted Wi-Fi; VPN; remove unknown certs/profiles','Screenshot the cert/profile + network name'],
+        ['Signal / carrier (RF)','~100–300 m radius (cell-sector, not GPS); tracking keyed to the NUMBER; SIM-swap / unrequested SMS codes','Compartmented burner; 2FA off SMS to app/key; carrier PIN + port-freeze','Record any tracking interface observed; log radius, number, timing, witnesses'],
+        ['Physical tracker','Re-acquired despite a clean burner; battery/magnetic box on vehicle; "unknown tracker" alert','Professional vehicle inspection; phone tracker-detection for tags','Photograph in place; have a professional remove it — keep chain of custody'],
+        ['Premises / eavesdropping','Adversary repeats things said privately indoors or on calls','Hold sensitive talks elsewhere until a professional sweep clears the space','Note exactly what was repeated and when — the pattern is the evidence']
+      ]
+    }},
+    {title:'The Precision Tell (signal layer)', list:[
+      '<strong>GPS</strong> resolves to <strong>3–10 m</strong>. A <strong>~200 m radius</strong> is cell-sector / carrier-side location — not consumer GPS and not public data.',
+      '<strong>The disconfirming test isolates the vector:</strong> changed the <em>number</em> and tracking stopped → carrier/signal layer. Changed the <em>device</em> → spyware. Neither stopped it → physical/vehicle tracker.',
+      'Carrier-side location locates the <strong>SIM/number (MSISDN/IMSI)</strong>, not the handset — which is why a burner with a compartmented number defeats it.'
+    ]},
+    {title:'Baseline Hardening + the Burner Rule', list:[
+      'Clean device + <strong>new accounts</strong>; never relink compromised accounts (it re-exposes you instantly).',
+      'App-based 2FA or hardware keys, <em>not SMS</em>; unique passphrases; OS/apps current; location-sharing off.',
+      'Carrier account PIN + port-freeze; audit linked devices/sessions on every major account.',
+      'Extend the audit to <strong>household members</strong> — a relative\'s open account or location-sharing leaks your location too.',
+      '<strong>Compartment the burner:</strong> new accounts only, number given to a tight vetted list, never to anyone connected to the adversary\'s network, never used to log into old accounts.'
+    ]},
+    {title:'Who Supplies What', list:[
+      '<strong>You:</strong> notice the tell, preserve it intact, harden, log, run the intake interview, hand off. Eyewitness observation of a tool <em>in use</em> is high-value and yours to give.',
+      '<strong>Professionals (via counsel):</strong> forensic imaging, malware attribution, RF/TSCM sweeps, telecom expert affidavits.',
+      '<strong>Counsel:</strong> subpoenas carrier/account records, frames offenses, decides Ombudsman/NBI/police referrals.',
+      'The rail: you never have to <em>do</em> the technical or offensive thing to win — you document that it was done <strong>to</strong> you.'
+    ]}
+  ],
+  practice:[
+    {q:'You are located to roughly a 200-meter radius. Why does that precision point to carrier-side location rather than GPS spyware?',a:'Consumer GPS resolves to 3–10 m. A ~100–300 m radius is the signature of cell-sector / carrier-side location, derived from which tower sector the SIM is attached to — keyed to the number (MSISDN/IMSI), not the handset, and not obtainable from public data.'},
+    {q:'You suspect your phone has stalkerware. What is the one thing you must NOT do, and why?',a:'Do not factory-reset or "clean" it. The app is evidence — a reset destroys forensic traces and can read as spoliation. Power it off, photograph the suspect app/profile, set it aside, and have it imaged by counsel-retained forensics.'},
+    {q:'Tracking continued after you evaded a physical tail and only stopped when you changed both the number and the handset. What does this isolate, and what would the next test tell you?',a:'Changing both leaves it ambiguous between the number (carrier/signal) and the device (spyware). The diagnostic: a clean burner that defeats tracking points to the number/carrier layer; if tracking resumes on a clean burner, suspect a physical/vehicle tracker — a separate vector a phone swap can\'t fix.'},
+    {q:'Why does a burner only work if its number is "compartmented," and what breaks that?',a:'Carrier-side tracking keys on the number, so a burner defeats it only while the adversary can\'t associate the number with you. It breaks the moment the number lands in any database the adversary can reach — e.g. giving it to a trusted-but-leaky contact, syncing old contacts, or signing an old compromised account into it.'},
+    {q:'What is the division of labor between you, professionals, and counsel in a suspected technical-surveillance case?',a:'You notice, preserve, harden, log, and hand off. Professionals (retained through counsel) do forensic imaging, RF/TSCM sweeps, and expert affidavits. Counsel subpoenas carrier/account records, frames the offenses, and decides referrals. You never operate or track back.'}
+  ],
+  quiz:[
+    {q:'A location fix with a ~200-meter radius most strongly indicates...',options:['Consumer GPS from a tracking app','Cell-sector / carrier-side location keyed to the phone number','A Bluetooth tag like an AirTag','Public data purchased from a broker'],answer:'Cell-sector / carrier-side location keyed to the phone number'},
+    {q:'You suspect stalkerware on a phone. The correct first move is to...',options:['Factory reset it immediately to stop the tracking','Power it off, preserve it, and have it imaged via counsel-retained forensics','Delete the suspicious app and keep using the phone','Run an antivirus and continue as normal'],answer:'Power it off, preserve it, and have it imaged via counsel-retained forensics'},
+    {q:'Carrier-side location tracking is defeated by a burner because it keys on...',options:['The handset\'s hardware (IMEI)','The installed apps','The SIM/number (MSISDN/IMSI), which the adversary no longer knows','The phone\'s GPS chip'],answer:'The SIM/number (MSISDN/IMSI), which the adversary no longer knows'},
+    {q:'Tracking resumes even after you switch to a clean, compartmented burner. The most likely remaining vector is...',options:['Stalkerware on the new phone','A physical GPS tracker on the vehicle','Carrier-side pinging of the old number','A rogue Wi-Fi access point'],answer:'A physical GPS tracker on the vehicle'},
+    {q:'In a suspected technical-surveillance case, which task belongs to the USER (not a professional or counsel)?',options:['Imaging the device and attributing the malware','Subpoenaing the carrier\'s access logs','Noticing the tell, preserving evidence intact, hardening, and logging','Running an RF sweep for an IMSI catcher'],answer:'Noticing the tell, preserving evidence intact, hardening, and logging'}
+  ],
+  checklist:[
+    'Can run the six-step loop (calibrate → identify → harden → preserve → document → escalate)',
+    'Can distinguish GPS precision from cell-sector precision and what each implies',
+    'Can name the six vector classes and one countermeasure for each',
+    'Knows to preserve a suspect device before cleaning — never wipe it',
+    'Can explain why a burner defeats carrier-side tracking and what breaks compartmentation',
+    'Can state the user vs. professional vs. counsel division of labor'
+  ]
+},
+{
+  id:8, title:'Capstone — Integrated Scenario', sub:'Pulls the prior units together; complete the earlier units first',
+  capstone:true,
+  scenario:'You are involved in a business dispute. Over the past three weeks: (1) a car you do not recognize has been parked outside your house on four separate mornings; (2) a new LinkedIn connection from someone tangentially connected to your adversary has been unusually warm and offered introductions; (3) an IT notification that your work email password was reset via a link you did not request; (4) an upcoming deposition in six days where you will be asked about financial decisions made over the past two years.',
+  practice:[
+    {q:'C.1 — Calibration\nIs this ANXIETY, INDICATOR LOW, or INDICATOR ELEVATED? Justify using ACH reasoning.',a:'INDICATOR ELEVATED. All four observations occurred in the same three-week window around a known deposition date. The cross-domain pattern (physical, social, digital, legal) is inconsistent with coincidence (H1) or unrelated parties (H2). H4 (coordinated adversarial information-gathering) has the fewest inconsistencies. Verdict: INDICATOR ELEVATED. Formal documentation for counsel now; no self-directed action.'},
+    {q:'C.2 — Operating Procedure\nWhich step should you run right now, and what does it produce?',a:'Step 4: convert to the right output. Produces: (a) incident log for all four observations for counsel; (b) digital hardening checklist addressing the compromised account; (c) testimony-readiness brief for the deposition.'},
+    {q:'C.3 — Surveillance\nWhat is the correct response to observation (1) — the car?',a:'Observe passively, change nothing. Log: date, time, location, vehicle details if lawfully visible from where you are. Note this is the fourth observation — the pattern is the key fact. No evasive routes, no confronting the vehicle. Hand the log to counsel. Brief household calmly.'},
+    {q:'C.4 — Social Engineering\nWhich PIN is most clearly present in observation (2)?',a:'Loan sharking — unsolicited offers of introductions creating obligation and rapport, combined with a connection to the adversarial party. Also note potential forced teaming. Response: give nothing, disengage politely, log the contact, tell counsel.'},
+    {q:'C.5 — Digital Security\nObservation (3) requires immediate action. List the most relevant Tier 1 responses.',a:'1. Change the email password immediately (unique, manager-generated). 2. Secure the recovery paths — remove any recovery phone/email the adversary could access. 3. Turn on app-based 2FA immediately. 4. Check active sessions and kick unknown ones. 5. Tell counsel before discussing anything sensitive on those channels.'},
+    {q:'C.6 — Legal Exposure\nFor the deposition in six days, list five things you must do or must not do.',a:'1. Answer only the question asked, then stop — do not volunteer. 2. "I don\'t recall" is legitimate when true. 3. Tell your lawyer all bad facts now — no surprises. 4. Know the truth — do not memorize a script. 5. Maintain Lubet\'s demeanor triad; deny the adversary any emotional reaction.'},
+    {q:'C.7 — Strategy\nYour partner suggests a strongly-worded public statement about the adversary\'s tactics. Your recommendation?',a:'Do not issue the statement. The pressure-test fails on all three counts: confrontation, new narrative, and new information to the adversary. It violates synthesis points 1, 2, 3, and 6. The stronger move: document the pressure for counsel and continue boring, clean conduct.'},
+    {q:'C.8 — Integration\nDoes Trinquier\'s "interlocking system" concept apply? What does it imply about documentation?',a:'Yes — four simultaneous probes across physical, social, digital, and legal domains timed around a known deposition date has exactly the structure Trinquier describes. Implication: map all four observations on a single master timeline; present them to counsel as a campaign pattern, not four separate reports. The pattern itself is the evidence.'}
+  ],
+  quiz:[
+    {q:'In the capstone scenario, the correct calibration verdict is...',options:['ANXIETY — no present trigger, no baseline deviation','INDICATOR LOW — one real anomaly; innocent hypotheses not yet ruled out','INDICATOR ELEVATED — multiple independent anomalies; innocent hypotheses losing','CREDIBLE SAFETY THREAT — risk of physical harm'],answer:'INDICATOR ELEVATED — multiple independent anomalies; innocent hypotheses losing'},
+    {q:'The LinkedIn connection offering warm introductions is best identified as which Pre-Incident Indicator?',options:['Forced teaming','Typecasting','Discounting the word "no"','Loan sharking'],answer:'Loan sharking'},
+    {q:'The correct immediate response to an unauthorized email password reset is...',options:['Factory reset the device to remove any compromise','Change password, secure recovery paths, enable app-based 2FA, check sessions, notify counsel','Send a cease-and-desist to the adversary\'s counsel','Report to IT and delete the compromised account'],answer:'Change password, secure recovery paths, enable app-based 2FA, check sessions, notify counsel'},
+    {q:'Your partner\'s suggestion of a public statement about the adversary\'s tactics...',options:['Passes the pressure-test — it demonstrates strength','Fails the pressure-test — it gives the adversary a confrontation, a narrative, and new information','Passes if it contains only accurate information','Fails only if it is sent without counsel review'],answer:'Fails the pressure-test — it gives the adversary a confrontation, a narrative, and new information'},
+    {q:'Viewing all four scenario observations through Trinquier\'s framework reveals...',options:['Four unrelated coincidences that should be treated separately','Evidence that the adversary is acting in good faith','A single principal directly conducting all four probes','A coordinated interlocking campaign using cut-outs timed around the deposition'],answer:'A coordinated interlocking campaign using cut-outs timed around the deposition'}
+  ],
+  checklist:[
+    'Can run a multi-domain situation through calibration and produce a justified verdict',
+    'Can identify the correct operating procedure step and its outputs for INDICATOR ELEVATED',
+    'Can apply the detect-and-document loop to a physical surveillance observation',
+    'Can identify a PIN in a social-engineering approach and give the correct response',
+    'Can apply Tier 1 digital security steps to a credential-compromise incident',
+    'Can apply all relevant strong-client rules to deposition preparation',
+    'Can run a proposed action through the pressure-test and justify a recommendation',
+    'Can apply Trinquier\'s interlocking-system framework to a multi-domain situation'
+  ]
+}
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+var STORAGE_KEY = 'sia_v2';
+function loadState(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}; }catch(e){ return {}; } }
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+var state = loadState();
+var cur = { unitIdx:0, tab:'learn', qIdx:0, answerShown:false };
+
+function getUS(id){
+  if(!state[id]) state[id]={questions:{},checklist:{},quiz:{passed:false,bestScore:0,attempts:0,current:null}};
+  if(!state[id].quiz) state[id].quiz={passed:false,bestScore:0,attempts:0,current:null};
+  return state[id];
+}
+
+// ── UNLOCK LOGIC ──────────────────────────────────────────────────────────────
+function isUnlocked(unitIdx){
+  if(unitIdx===0) return true;
+  return getUS(UNITS[unitIdx-1].id).quiz.passed;
+}
+
+// ── PROGRESS ──────────────────────────────────────────────────────────────────
+function unitPct(u){
+  var us=getUS(u.id);
+  var qD=Object.values(us.questions).filter(function(v){return v==='got-it';}).length;
+  var cD=Object.values(us.checklist).filter(Boolean).length;
+  var qzPassed=us.quiz.passed?1:0;
+  var total=u.practice.length+u.checklist.length+1;
+  return Math.round((qD+cD+qzPassed)/total*100);
+}
+function overallPct(){
+  var s=UNITS.map(unitPct).reduce(function(a,b){return a+b;},0);
+  return Math.round(s/UNITS.length);
+}
+
+// ── SHUFFLE ───────────────────────────────────────────────────────────────────
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+
+// ── UNIT DROPDOWN ─────────────────────────────────────────────────────────────
+function renderSidebar(){
+  var sel=document.getElementById('unitNav');
+  sel.innerHTML=UNITS.map(function(u,i){
+    var unlocked=isUnlocked(i);
+    var qzPassed=getUS(u.id).quiz.passed;
+    var pct=unitPct(u);
+    var prefix=!unlocked?'🔒  ':(qzPassed?'✓  ':'');
+    var name=u.capstone?'Capstone':'Unit '+u.id+': '+u.title;
+    var suffix=pct>0&&unlocked?' ('+pct+'%)':'';
+    return '<option value="'+i+'"'+(i===cur.unitIdx?' selected':'')+(unlocked?'':' disabled')+'>'+prefix+name+suffix+'</option>';
+  }).join('');
+  var p=overallPct();
+  document.getElementById('overallFill').style.width=p+'%';
+  document.getElementById('overallLabel').textContent=p+'%';
+}
+function selectUnitFromDrop(sel){
+  var i=parseInt(sel.value,10);
+  if(isUnlocked(i)){ selectUnit(i); }
+  else { sel.value=String(cur.unitIdx); }
+}
+
+// ── HEADER + TABS ─────────────────────────────────────────────────────────────
+function renderHeader(){
+  var u=UNITS[cur.unitIdx];
+  var us=getUS(u.id);
+  document.getElementById('unitLabel').textContent=u.capstone?'Capstone':'Unit '+u.id+' of '+(UNITS.length-1);
+  document.getElementById('unitTitle').textContent=u.title;
+  document.getElementById('unitSub').textContent=u.sub;
+
+  var qD=Object.values(us.questions).filter(function(v){return v==='got-it';}).length;
+  var cD=Object.values(us.checklist).filter(Boolean).length;
+  var qzPassed=us.quiz.passed;
+  var best=us.quiz.bestScore;
+
+  var tabs=[
+    {key:'learn',label:'Learn',badge:'📖'},
+    {key:'practice',label:'Practice',badge:qD+'/'+u.practice.length},
+    {key:'quiz',label:'Quiz',badge:qzPassed?'✓ Passed':best>0?best+'/'+u.quiz.length:'—',pass:qzPassed},
+    {key:'checklist',label:'Mastery',badge:cD+'/'+u.checklist.length}
+  ];
+  var bar=document.getElementById('tabBar');
+  bar.innerHTML=tabs.map(function(t){
+    var bc=t.pass?'badge pass':'badge';
+    return '<button class="tab-btn'+(cur.tab===t.key?' active':'')+'" onclick="switchTab(\''+t.key+'\')">'
+      +t.label+' <span class="'+bc+'">'+t.badge+'</span></button>';
+  }).join('');
+}
+
+// ── LEARN ─────────────────────────────────────────────────────────────────────
+function renderLearn(){
+  var u=UNITS[cur.unitIdx];
+  if(u.capstone){
+    document.getElementById('tabContent').innerHTML=
+      '<div class="capstone-intro"><strong>Integration Assessment.</strong> This scenario tests your ability to apply the core domains together. Complete the earlier units first for best results.</div>'
+      +'<div class="capstone-scenario"><strong>Scenario:</strong> '+u.scenario+'</div>'
+      +'<p style="font-size:13px;color:#64748b">Switch to the <strong>Practice</strong> tab for the 8 questions, or <strong>Quiz</strong> for the 5-question mastery check.</p>';
+    return;
+  }
+  var html=u.learn.map(function(s){
+    var inner='';
+    if(s.rule) inner+='<div class="key-rule">'+s.rule+'</div>';
+    if(s.list) inner+='<ul class="concept-list">'+s.list.map(function(item){return '<li>'+item+'</li>';}).join('')+'</ul>';
+    if(s.table){
+      var t=s.table;
+      inner+='<div class="table-wrap"><table>'
+        +'<tr>'+t.cols.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>'
+        +t.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')
+        +'</table></div>';
+    }
+    return '<div class="learn-section"><h3>'+s.title+'</h3>'+inner+'</div>';
+  }).join('');
+  document.getElementById('tabContent').innerHTML=html;
+}
+
+// ── PRACTICE ──────────────────────────────────────────────────────────────────
+function renderPractice(){
+  var u=UNITS[cur.unitIdx];
+  var us=getUS(u.id);
+  var total=u.practice.length;
+  var gotIt=Object.values(us.questions).filter(function(v){return v==='got-it';}).length;
+
+  var dots=u.practice.map(function(_,i){
+    var st=us.questions[i];
+    var cl=i===cur.qIdx?'current':(st==='got-it'?'got-it':(st==='review'?'review':''));
+    return '<div class="q-dot '+cl+'" onclick="jumpToQ('+i+')" title="Q'+(i+1)+'"></div>';
+  }).join('');
+
+  var q=u.practice[cur.qIdx];
+  var qst=us.questions[cur.qIdx];
+  var badge=qst?'<span class="q-status-badge '+qst+'">'+(qst==='got-it'?'✓ Got it':'↻ Review')+'</span>':'';
+
+  var ansHTML=cur.answerShown
+    ?'<div class="answer-area"><div class="answer-label">Answer</div><div class="answer-text">'+q.a.replace(/\n/g,'<br>')+'</div></div>'
+     +'<div class="card-actions"><button class="btn btn-success" onclick="markQ(\'got-it\')">✓ Got it</button><button class="btn btn-warning" onclick="markQ(\'review\')">↻ Need review</button></div>'
+    :'<div class="card-actions"><button class="btn btn-primary" onclick="revealAnswer()">Reveal Answer</button></div>';
+
+  var nextBtn=gotIt===total?'<button class="btn btn-success btn-sm" onclick="switchTab(\'quiz\')">Take Quiz →</button>':'';
+
+  document.getElementById('tabContent').innerHTML=
+    '<div class="practice-top"><div class="progress-bar"><div class="progress-fill" style="width:'+Math.round(gotIt/total*100)+'%"></div></div><span class="progress-label">'+gotIt+' / '+total+' mastered</span></div>'
+    +'<div class="q-dots">'+dots+'</div>'
+    +'<div class="flashcard"><div class="q-meta"><span class="q-num">Question '+(cur.qIdx+1)+' of '+total+'</span>'+badge+'</div><div class="q-text">'+q.q.replace(/\n/g,'<br>')+'</div>'+ansHTML+'</div>'
+    +'<div style="display:flex;gap:8px;margin-top:4px">'
+    +'<button class="btn btn-outline btn-sm" onclick="prevQ()" '+(cur.qIdx===0?'disabled':'')+'>← Prev</button>'
+    +'<button class="btn btn-outline btn-sm" onclick="nextQ()" '+(cur.qIdx===total-1?'disabled':'')+'>Next →</button>'
+    +nextBtn+'</div>';
+}
+
+// ── QUIZ ──────────────────────────────────────────────────────────────────────
+function startQuiz(){
+  var u=UNITS[cur.unitIdx];
+  var us=getUS(u.id);
+  var qOrder=shuffle(u.quiz.map(function(_,i){return i;}));
+  var optOrders=u.quiz.map(function(q){ return shuffle(q.options.map(function(_,i){return i;})); });
+  us.quiz.current={qOrder:qOrder,optOrders:optOrders,answers:{},qPos:0,score:null,done:false};
+  us.quiz.attempts=(us.quiz.attempts||0)+1;
+  saveState();
+  renderQuiz();
+}
+
+function selectOption(optIdx){
+  var u=UNITS[cur.unitIdx];
+  var us=getUS(u.id);
+  var qz=us.quiz.current;
+  if(!qz||qz.done) return;
+  var pos=qz.qPos;
+  if(qz.answers[pos]!==undefined) return; // already answered
+  qz.answers[pos]=optIdx;
+  saveState();
+  renderQuizQuestion(true);
+}
+
+function nextQuizQ(){
+  var u=UNITS[cur.unitIdx];
+  var us=getUS(u.id);
+  var qz=us.quiz.current;
+  qz.qPos++;
+  if(qz.qPos>=u.quiz.length){
+    // calculate score
+    var score=0;
+    u.quiz.forEach(function(_,i){
+      var origIdx=qz.qOrder[i];
+      var q=u.quiz[origIdx];
+      var chosenOptPos=qz.answers[i];
+      if(chosenOptPos===undefined) return;
+      var chosenOrigIdx=qz.optOrders[origIdx][chosenOptPos];
+      if(q.options[chosenOrigIdx]===q.answer) score++;
+    });
+    qz.score=score;
+    qz.done=true;
+    if(score>=PASS_SCORE){
+      us.quiz.passed=true;
+    }
+    if(score>=(us.quiz.bestScore||0)) us.quiz.bestScore=score;
+    saveState();
+    renderQuizResult();
+  } else {
+    saveState();
+    renderQuizQuestion(false);
+  }
+}
+
+function renderQuiz(){
+  var u=UNITS[cur.unitIdx];
+  var us=getUS(u.id);
+  var qz=us.quiz;
+
+  if(!isUnlocked(cur.unitIdx)){
+    var prev=UNITS[cur.unitIdx-1];
+    document.getElementById('tabContent').innerHTML=
+      '<div class="quiz-locked"><div class="lock-icon">🔒</div><h3>Unit Locked</h3>'
+      +'<p>Complete the quiz in <strong>'+prev.title+'</strong> with a passing score to unlock this unit.</p></div>';
+    return;
+  }
+
+  if(qz.current&&!qz.current.done){
+    renderQuizQuestion(qz.current.answers[qz.current.qPos]!==undefined);
+    return;
+  }
+  if(qz.current&&qz.current.done){
+    renderQuizResult();
+    return;
+  }
+
+  // Start screen
+  var histHTML=qz.attempts>0?'<p class="qz-history">Attempts: '+qz.attempts+' &nbsp;·&nbsp; Best score: '+qz.bestScore+'/'+u.quiz.length+'</p>':'';
+  var passedHTML=qz.passed?'<div style="background:#dcfce7;color:#15803d;padding:10px 16px;border-radius:8px;margin-bottom:16px;font-size:13.5px;font-weight:600">✓ You have passed this quiz. Retake anytime to sharpen recall.</div>':'';
+  document.getElementById('tabContent').innerHTML=
+    '<div class="quiz-start">'
+    +'<div class="qs-icon">📝</div>'
+    +'<h3>Unit '+u.id+' Quiz</h3>'
+    +'<p>'+u.quiz.length+' multiple-choice questions.</p>'
+    +'<p>Questions and answer options are randomized on each attempt.</p>'
+    +'<div class="pass-badge">Passing score: '+PASS_SCORE+' / '+u.quiz.length+' ('+(Math.round(PASS_SCORE/u.quiz.length*100))+'%)</div>'
+    +passedHTML
+    +'<button class="btn btn-primary" onclick="startQuiz()">'+(qz.attempts>0?'Retake Quiz':'Start Quiz')+'</button>'
+    +histHTML+'</div>';
+}
+
+function renderQuizQuestion(answered){
+  var u=UNITS[cur.unitIdx];
+  var us=getUS(u.id);
+  var qz=us.quiz.current;
+  var pos=qz.qPos;
+  var origIdx=qz.qOrder[pos];
+  var q=u.quiz[origIdx];
+  var optOrder=qz.optOrders[origIdx];
+  var chosenPos=qz.answers[pos];
+  var letters=['A','B','C','D'];
+
+  var optsHTML=optOrder.map(function(origOptIdx,dispIdx){
+    var text=q.options[origOptIdx];
+    var isCorrect=(text===q.answer);
+    var isChosen=(chosenPos===dispIdx);
+    var cl='qz-option';
+    if(answered){
+      cl+=' disabled';
+      if(isChosen&&isCorrect) cl+=' correct';
+      else if(isChosen&&!isCorrect) cl+=' wrong';
+      else if(!isChosen&&isCorrect) cl+=' reveal-correct';
+    }
+    var onclick=answered?'':" onclick=\"selectOption("+dispIdx+")\"";
+    return '<div class="'+cl+'"'+onclick+'><span class="opt-letter">'+letters[dispIdx]+'</span>'+text+'</div>';
+  }).join('');
+
+  var feedbackHTML='';
+  if(answered){
+    var chosenOrigIdx=optOrder[chosenPos];
+    var correct=(q.options[chosenOrigIdx]===q.answer);
+    feedbackHTML='<div class="qz-feedback '+(correct?'correct':'wrong')+'">'+(correct?'✓ Correct!':'✗ Incorrect — the correct answer is highlighted in green.')+'</div>';
+  }
+
+  var progress=Math.round(pos/u.quiz.length*100);
+  var nextBtn=answered?'<div style="margin-top:14px"><button class="btn btn-primary" onclick="nextQuizQ()">'+(pos===u.quiz.length-1?'See Results →':'Next Question →')+'</button></div>':'';
+
+  document.getElementById('tabContent').innerHTML=
+    '<div class="qz-progress"><div class="progress-bar"><div class="progress-fill" style="width:'+progress+'%"></div></div><span class="progress-label">Question '+(pos+1)+' of '+u.quiz.length+'</span></div>'
+    +'<div class="qz-question">'
+    +'<div class="qz-qnum">Question '+(pos+1)+' of '+u.quiz.length+'</div>'
+    +'<div class="qz-qtext">'+q.q+'</div>'
+    +'<div class="qz-options">'+optsHTML+'</div>'
+    +feedbackHTML
+    +'</div>'
+    +nextBtn;
+}
+
+function renderQuizResult(){
+  var u=UNITS[cur.unitIdx];
+  var us=getUS(u.id);
+  var qz=us.quiz;
+  var score=qz.current.score;
+  var passed=score>=PASS_SCORE;
+  var pct=Math.round(score/u.quiz.length*100);
+
+  var nextBtn='';
+  if(passed&&cur.unitIdx<UNITS.length-1){
+    var nextLabel=cur.unitIdx===UNITS.length-2?'Go to Capstone →':'Go to Unit '+(cur.unitIdx+2)+' →';
+    nextBtn='<button class="btn btn-success" onclick="selectUnit('+(cur.unitIdx+1)+')">'+nextLabel+'</button>';
+  }
+  if(cur.unitIdx===UNITS.length-1&&passed){
+    nextBtn='<div style="margin-top:8px;font-size:14px;color:#15803d;font-weight:600">🎓 Course Complete!</div>';
+  }
+
+  document.getElementById('tabContent').innerHTML=
+    '<div class="qz-result">'
+    +'<div class="result-icon">'+(passed?'🎉':'📚')+'</div>'
+    +'<h3>'+(passed?'Quiz Passed!':'Not Yet — Keep Studying')+'</h3>'
+    +'<div class="score-display '+(passed?'pass':'fail')+'">'+score+' / '+u.quiz.length+'</div>'
+    +'<p>'+(passed?'You scored '+pct+'%. Unit '+(cur.unitIdx===UNITS.length-1?'Capstone':'u.id')+' quiz cleared!':'You scored '+pct+'%. You need '+PASS_SCORE+'/'+u.quiz.length+' ('+Math.round(PASS_SCORE/u.quiz.length*100)+'%) to proceed. Review the Learn and Practice tabs, then try again.')+'</p>'
+    +'<div class="result-actions">'
+    +'<button class="btn btn-outline" onclick="startQuiz()">↻ Retake Quiz</button>'
+    +nextBtn
+    +'</div>'
+    +'<p class="qz-history">Attempts: '+qz.attempts+' &nbsp;·&nbsp; Best score: '+qz.bestScore+'/'+u.quiz.length+'</p>'
+    +'</div>';
+}
+
+// ── CHECKLIST ─────────────────────────────────────────────────────────────────
+function renderChecklist(){
+  var u=UNITS[cur.unitIdx];
+  var us=getUS(u.id);
+  var total=u.checklist.length;
+  var done=Object.values(us.checklist).filter(Boolean).length;
+  var items=u.checklist.map(function(item,i){
+    var checked=us.checklist[i]||false;
+    return '<div class="checklist-item '+(checked?'checked':'')+'" onclick="toggleCheck('+i+')">'
+      +'<div class="check-box">'+(checked?'✓':'')+'</div>'
+      +'<span class="check-label">'+item+'</span></div>';
+  }).join('');
+  document.getElementById('tabContent').innerHTML=
+    '<div class="checklist-summary"><strong>'+done+' of '+total+'</strong> mastery items confirmed &nbsp;·&nbsp; Tick only when you can recall from memory, not recognition</div>'
+    +items
+    +(done===total?'<div style="margin-top:16px;padding:14px;background:#dcfce7;border-radius:8px;font-size:13.5px;color:#15803d;font-weight:500">✓ All mastery items confirmed for this unit.</div>':'');
+}
+
+// ── INTERACTIONS ──────────────────────────────────────────────────────────────
+function selectUnit(idx){
+  if(!isUnlocked(idx)){
+    var prev=UNITS[idx-1];
+    alert('Complete the quiz in "'+prev.title+'" with a passing score to unlock this unit.');
+    return;
+  }
+  cur.unitIdx=idx; cur.tab='learn'; cur.qIdx=0; cur.answerShown=false;
+  renderAll();
+}
+function switchTab(tab){ cur.tab=tab; cur.answerShown=false; renderAll(); }
+function revealAnswer(){ cur.answerShown=true; renderPractice(); }
+function markQ(status){
+  var u=UNITS[cur.unitIdx]; var us=getUS(u.id);
+  us.questions[cur.qIdx]=status; saveState(); cur.answerShown=false;
+  if(cur.qIdx<u.practice.length-1) cur.qIdx++;
+  renderAll();
+}
+function jumpToQ(idx){ cur.qIdx=idx; cur.answerShown=false; renderPractice(); renderSidebar(); renderHeader(); }
+function nextQ(){ var u=UNITS[cur.unitIdx]; if(cur.qIdx<u.practice.length-1){cur.qIdx++;cur.answerShown=false;renderPractice();renderSidebar();renderHeader();} }
+function prevQ(){ if(cur.qIdx>0){cur.qIdx--;cur.answerShown=false;renderPractice();renderSidebar();renderHeader();} }
+function toggleCheck(idx){
+  var u=UNITS[cur.unitIdx]; var us=getUS(u.id);
+  us.checklist[idx]=!us.checklist[idx]; saveState();
+  renderChecklist(); renderSidebar(); renderHeader();
+}
+
+function renderAll(){
+  renderSidebar(); renderHeader();
+  if(cur.tab==='learn') renderLearn();
+  else if(cur.tab==='practice') renderPractice();
+  else if(cur.tab==='quiz') renderQuiz();
+  else renderChecklist();
+}
+
+renderAll();
+</script>
+</body>
+</html>
