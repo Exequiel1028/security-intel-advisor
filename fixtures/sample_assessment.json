@@ -1,0 +1,24 @@
+{
+  "subject": "Synthetic small-business security review",
+  "context": "A fictional company observed repeated login alerts and an unfamiliar visitor near a staff-only entrance.",
+  "observations": [
+    {
+      "category": "digital",
+      "statement": "Three failed login notifications appeared within one hour.",
+      "directness": 3,
+      "corroboration": 2,
+      "recency": 2,
+      "impact": 2
+    },
+    {
+      "category": "physical",
+      "statement": "A staff member observed an unfamiliar person photographing the service entrance.",
+      "directness": 2,
+      "corroboration": 1,
+      "recency": 2,
+      "impact": 2
+    }
+  ],
+  "assets": ["staff accounts", "office access", "customer records"],
+  "constraints": ["No attribution without evidence", "No direct confrontation"]
+}

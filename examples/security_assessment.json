@@ -1,0 +1,46 @@
+{
+  "subject": "Synthetic small-business security review",
+  "context": "A fictional company observed repeated login alerts and an unfamiliar visitor near a staff-only entrance.",
+  "risk": {
+    "score": 50,
+    "level": "elevated"
+  },
+  "observations": [
+    {
+      "category": "digital",
+      "statement": "Three failed login notifications appeared within one hour.",
+      "evidence_score": 7,
+      "impact": 2,
+      "weighted_score": 14
+    },
+    {
+      "category": "physical",
+      "statement": "A staff member observed an unfamiliar person photographing the service entrance.",
+      "evidence_score": 5,
+      "impact": 2,
+      "weighted_score": 10
+    }
+  ],
+  "assets": [
+    "staff accounts",
+    "office access",
+    "customer records"
+  ],
+  "constraints": [
+    "No attribution without evidence",
+    "No direct confrontation"
+  ],
+  "defensive_controls": [
+    "Review authentication logs using an authorized administrator account.",
+    "Reset affected credentials and require phishing-resistant MFA.",
+    "Preserve alert timestamps and session details in an incident record.",
+    "Review authorized access procedures and confirm doors and visitor logs are working.",
+    "Ask staff to document observations without confrontation or independent pursuit.",
+    "Escalate immediate safety concerns to site security or local emergency services."
+  ],
+  "assessment_limits": [
+    "Observations are user-supplied and remain unverified.",
+    "This assessment does not identify an actor or establish intent.",
+    "Consequential decisions require qualified human review."
+  ]
+}
