@@ -1,3 +1,6 @@
+# Case-specific OSINT profiles — sensitive personal data; keep local only.
+profiles/
+
 # Source books are the user's own copies — NEVER commit/publish them (copyright).
 resources/sources/
 
